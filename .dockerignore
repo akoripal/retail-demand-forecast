@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.pyc
+.git/
+data/raw/
+data/processed/
+data/features/
+experiments/models/
+experiments/logs/
+experiments/artifacts/
+dashboard/data/
+*.npy
+*.parquet
+*.png

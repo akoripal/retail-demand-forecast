@@ -1,0 +1,22 @@
+project:
+  name: retail-demand-forecast
+  gcp_project: retail-demand-forecast-490603
+  bucket: retail-demand-forecast-490603-data
+  region: us-central1
+
+paths:
+  raw_data: gs://retail-demand-forecast-490603-data/data/raw
+  processed_data: gs://retail-demand-forecast-490603-data/data/processed
+  features_data: gs://retail-demand-forecast-490603-data/data/features
+  predictions: gs://retail-demand-forecast-490603-data/data/predictions
+  models: gs://retail-demand-forecast-490603-data/experiments/models
+  logs: gs://retail-demand-forecast-490603-data/experiments/logs
+  artifacts: gs://retail-demand-forecast-490603-data/experiments/artifacts
+
+data:
+  sales_file: sales_train_evaluation.csv
+  calendar_file: calendar.csv
+  prices_file: sell_prices.csv
+  dev_mode: true
+  dev_stores: ["CA_1", "TX_1"]
+  dev_items_per_store: 150

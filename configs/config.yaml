@@ -1,0 +1,45 @@
+project:
+  name: retail-demand-forecast
+  version: "1.0.0"
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  features_data: data/features
+  predictions: data/predictions
+  models: experiments/models
+  logs: experiments/logs
+  artifacts: experiments/artifacts
+
+data:
+  sales_file: sales_train_evaluation.csv
+  calendar_file: calendar.csv
+  prices_file: sell_prices.csv
+  dev_mode: true
+  dev_stores: ["CA_1", "TX_1"]
+  dev_items_per_store: 150
+
+preprocessing:
+  train_start_date: "2011-01-29"
+  validation_days: 28
+  test_days: 28
+  min_nonzero_ratio: 0.05
+
+model:
+  type: LSTM
+  sequence_length: 28
+  forecast_horizon: 28
+  hidden_units: [128, 64]
+  dropout_rate: 0.2
+  
+
+training:
+  batch_size: 256
+  epochs: 50
+  learning_rate: 0.001
+  seed: 42
+
+logging:
+  level: INFO
+  log_to_file: true
+
